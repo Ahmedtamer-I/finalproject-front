@@ -1,0 +1,49 @@
+<section class="book-list">
+  <h2>Book Collection</h2>
+
+  <!-- Loading & error handling -->
+  @if (isLoading) {
+    <p class="status loading">Loading books...</p>
+  }
+  @if (errorMessage) {
+    <p class="status error">{{ errorMessage }}</p>
+  }
+
+  <!-- Books grid -->
+  @if (!isLoading && books.length > 0) {
+    <div class="books-grid">
+      @for (book of books; track book._id) {
+        <div class="book-card">
+          <!-- Image (if available) -->
+          @if (book.image) {
+            <img class="book-image"
+              [src]="'http://localhost:5000/uploads/books/' + book.image"
+              [alt]="book.title" />
+          }
+
+          <!-- Title -->
+          <h3>{{ book.title }}</h3>
+
+          <!-- Book Info -->
+          <ul class="book-details">
+            <li><strong>Author:</strong> {{ book.author || 'Unknown' }}</li>
+            <li><strong>Price:</strong> {{ book.price | currency:'USD':'symbol' }}</li>
+            <li><strong>Description:</strong> {{ book.description }}</li>
+          </ul>
+
+          <!-- Add to Cart Button -->
+          <button class="add-to-cart" (click)="addToCart(book._id)">
+            🛒 Add to Cart
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  <button class="btn"(click)="gotoAddBook()">Add Book</button>
+
+  <!-- Empty state -->
+  @if (!isLoading && books.length === 0) {
+    <p class="status empty">No books found in the database.</p>
+  }
+</section>

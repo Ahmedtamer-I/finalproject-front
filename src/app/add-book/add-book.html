@@ -1,0 +1,72 @@
+<div class="container">
+  <header>
+    <div>
+      <div class="title">Book Form</div>
+      <p class="lead">
+        Fill in the book details. Fields marked with <span class="req">*</span> are required.
+      </p>
+    </div>
+  </header>
+
+  <form aria-label="Book form">
+    <!-- Basic Info -->
+    <section class="card">
+      <h2>Basic Information</h2>
+      <div class="fields">
+        <div class="field span-6">
+          <label for="title">Title <span class="req">*</span></label>
+          <input id="title" name="title" type="text" placeholder="e.g., Animal Farm" required />
+          <div class="hint">Book title as shown to users.</div>
+        </div>
+
+        <div class="field span-6">
+          <label for="author">Author <span class="req">*</span></label>
+          <input id="author" name="author" type="text" placeholder="e.g., George Orwell" required />
+        </div>
+
+        <div class="field span-12">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Short description..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media -->
+    <section class="card">
+      <h2>Cover</h2>
+      <div class="fields">
+        <div class="field span-6">
+          <label for="image">Cover Image <span class="req">*</span></label>
+          <input id="image" name="image" type="file" accept="image/*" required />
+          <div class="hint">Upload a JPG, PNG, or WebP cover image.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section class="card">
+      <h2>Details</h2>
+      <div class="fields">
+        <div class="field span-4">
+          <label for="price">Price ($) <span class="req">*</span></label>
+          <input id="price" name="price" type="number" step="0.01" placeholder="e.g., 12.99" required />
+        </div>
+
+        <div class="field span-4">
+          <label for="createdAt">Created At</label>
+          <input id="createdAt" name="createdAt" type="datetime-local" />
+        </div>
+
+        <div class="field span-4">
+          <label for="updatedAt">Updated At</label>
+          <input id="updatedAt" name="updatedAt" type="datetime-local" />
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="reset" class="btn ghost">Clear</button>
+      <button type="submit" class="btn primary">Save Book</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,23 @@
+.hero-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 30px 0;
+}
+
+.box {
+  width: 100px;
+  height: 150px;
+}
+
+.blue {
+  background-color: #345c74;
+}
+
+.pink {
+  background-color: #d6a2a2;
+}
+
+.green {
+  background-color: #4f857c;
+}
